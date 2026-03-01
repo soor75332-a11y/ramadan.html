@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>عاداتي الرمضانية - نظام المستخدمين الذكي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+body { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); min-height: 100vh; color: #fff; }
+.app-container { max-width: 480px; margin: 0 auto; min-height: 100vh; background: linear-gradient(180deg, #2d1b4e, #1a1a2e); box-shadow: 0 0 50px rgba(0,0,0,0.5); position: relative; }
+
+/* شاشة تسجيل الدخول */
+.login-screen { min-height: 100vh; display: flex; flex-direction: column; padding: 1.5rem; position: relative; z-index: 10; }
+.header { text-align: center; padding: 2rem 0; }
+.lantern { font-size: 4rem; animation: swing 2s ease-in-out infinite; margin-bottom: 1rem; display: inline-block; }
+@keyframes swing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.header h1 { font-size: 2.2rem; color: #fbbf24; margin-bottom: 0.5rem; font-weight: 900; }
+.header p { color: #e9d5ff; font-size: 1.1rem; }
+
+/* نظام التبويب */
+.auth-tabs { display: flex; background: rgba(255,255,255,0.1); border-radius: 20px; padding: 0.5rem; margin-bottom: 1.5rem; }
+.auth-tab { flex: 1; padding: 1rem; text-align: center; border-radius: 15px; cursor: pointer; transition: all 0.3s; font-weight: 700; color: #a78bfa; }
+.auth-tab.active { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3); }
+
+/* النماذج */
+.auth-form { background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 25px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 1.5rem; }
+.form-title { color: #fbbf24; font-size: 1.3rem; margin-bottom: 1.5rem; text-align: center; font-weight: 700; }
+
+.input-group { margin-bottom: 1.2rem; text-align: right; position: relative; }
+.input-group label { display: block; color: #e9d5ff; margin-bottom: 0.5rem; font-size: 0.95rem; font-weight: 700; }
+.input-group input, .input-group select { 
+    width: 100%; 
+    padding: 1rem 3rem 1rem 1rem; 
+    border-radius: 15px; 
+    border: 2px solid rgba(255,255,255,0.2); 
+    background: rgba(255,255,255,0.1); 
+    color: #fff; 
+    font-size: 1.1rem; 
+    text-align: right;
+    transition: all 0.3s;
+}
+.input-group input:focus { outline: none; border-color: #fbbf24; background: rgba(255,255,255,0.15); }
+.input-icon { position: absolute; right: 1rem; top: 2.7rem; font-size: 1.2rem; opacity: 0.7; }
+
+.password-hint { font-size: 0.8rem; color: #a78bfa; margin-top: 0.3rem; }
+
+.gender-selection { display: flex; gap: 1rem; justify-content: center; margin: 1.5rem 0; }
+.gender-option { 
+    background: rgba(255,255,255,0.1); 
+    border: 3px solid transparent; 
+    border-radius: 20px; 
+    padding: 1.2rem; 
+    cursor: pointer; 
+    transition: all 0.3s; 
+    text-align: center; 
+    flex: 1;
+}
+.gender-option:hover { transform: scale(1.05); }
+.gender-option.selected { border-color: #fbbf24; background: rgba(251, 191, 36, 0.2); box-shadow: 0 0 20px rgba(251, 191, 36, 0.3); }
+.gender-option .emoji { font-size: 2.5rem; display: block; margin-bottom: 0.3rem; }
+.gender-option .label { color: white; font-size: 0.9rem; font-weight: 700; }
+
+.day-selector { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin: 1rem 0; }
+.day-btn { 
+    aspect-ratio: 1; 
+    background: rgba(255,255,255,0.1); 
+    border: 2px solid transparent; 
+    border-radius: 12px; 
+    color: #fff; 
+    font-size: 1rem; 
+    cursor: pointer; 
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.day-btn:hover { background: rgba(255,255,255,0.2); }
+.day-btn.selected { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: #fbbf24; font-weight: 900; }
+
+.main-btn { 
+    background: linear-gradient(135deg, #f59e0b, #d97706); 
+    color: white; 
+    border: none; 
+    padding: 1.2rem; 
+    font-size: 1.2rem; 
+    border-radius: 15px; 
+    cursor: pointer; 
+    transition: all 0.3s; 
+    font-weight: 900; 
+    width: 100%;
+    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+.main-btn:hover:not(:disabled) { transform: scale(1.02); box-shadow: 0 6px 30px rgba(245, 158, 11, 0.6); }
+.main-btn:disabled { background: #4b5563; cursor: not-allowed; opacity: 0.6; box-shadow: none; }
+
+/* قائمة المستخدمين المحفوظين */
+.saved-users-section { margin-top: 1rem; }
+.saved-users-title { color: #fbbf24; font-size: 1rem; margin-bottom: 1rem; text-align: center; font-weight: 700; }
+.users-list { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; max-height: 200px; overflow-y: auto; padding: 0.5rem; }
+.user-chip { 
+    background: rgba(255,255,255,0.1); 
+    border: 2px solid transparent; 
+    border-radius: 25px; 
+    padding: 0.8rem 1.2rem; 
+    cursor: pointer; 
+    display: flex; 
+    align-items: center; 
+    gap: 0.8rem; 
+    transition: all 0.3s;
+    position: relative;
+}
+.user-chip:hover { 
+    background: rgba(251, 191, 36, 0.2); 
+    border-color: #fbbf24; 
+    transform: translateY(-2px);
+}
+.user-chip .avatar { font-size: 1.8rem; }
+.user-chip .name { font-weight: 700; font-size: 0.95rem; }
+.user-chip .day { 
+    background: rgba(251, 191, 36, 0.3); 
+    color: #fbbf24; 
+    padding: 0.2rem 0.6rem; 
+    border-radius: 10px; 
+    font-size: 0.75rem; 
+    font-weight: 700;
+}
+.user-chip .lock-icon { 
+    position: absolute; 
+    left: -5px; 
+    top: -5px; 
+    background: #fbbf24; 
+    color: #1a1a2e; 
+    width: 22px; 
+    height: 22px; 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 0.7rem;
+}
+.user-chip .delete-btn {
+    position: absolute;
+    left: -8px;
+    bottom: -8px;
+    background: rgba(239, 68, 68, 0.8);
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.user-chip:hover .delete-btn { opacity: 1; }
+
+.no-users { text-align: center; color: #a78bfa; padding: 1rem; font-size: 0.9rem; }
+
+/* شاشة التحقق من كلمة المرور */
+.password-modal { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0,0,0,0.95); 
+    z-index: 2000; 
+    display: none; 
+    align-items: center; 
+    justify-content: center; 
+    padding: 1.5rem;
+}
+.password-modal.show { display: flex; }
+.password-box { 
+    background: linear-gradient(180deg, #2d1b4e, #1a1a2e); 
+    border-radius: 30px; 
+    padding: 2rem; 
+    width: 100%; 
+    max-width: 350px; 
+    border: 2px solid rgba(251, 191, 36, 0.3);
+    text-align: center;
+    animation: slideUp 0.3s ease;
+}
+@keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.password-avatar { font-size: 4rem; margin-bottom: 1rem; }
+.password-user-name { color: #fbbf24; font-size: 1.5rem; font-weight: 900; margin-bottom: 0.5rem; }
+.password-hint-text { color: #a78bfa; margin-bottom: 1.5rem; font-size: 0.9rem; }
+.password-input { 
+    width: 100%; 
+    padding: 1rem; 
+    border-radius: 15px; 
+    border: 2px solid rgba(255,255,255,0.2); 
+    background: rgba(255,255,255,0.1); 
+    color: #fff; 
+    font-size: 1.5rem; 
+    text-align: center;
+    letter-spacing: 10px;
+    margin-bottom: 1rem;
+}
+.password-input:focus { outline: none; border-color: #fbbf24; }
+.password-error { color: #ef4444; font-size: 0.9rem; margin-bottom: 1rem; min-height: 1.2rem; }
+
+/* الصفحة الرئيسية */
+.home-screen { position: relative; z-index: 1; min-height: 100vh; padding-bottom: 100px; display: none; }
+.home-screen.show { display: block; animation: fadeIn 0.5s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.top-bar { 
+    background: linear-gradient(135deg, #7c3aed, #6d28d9); 
+    padding: 1rem 1.5rem; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    border-radius: 0 0 30px 30px;
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+}
+.user-display { display: flex; align-items: center; gap: 0.8rem; }
+.user-avatar-main { font-size: 2.5rem; width: 50px; height: 50px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid rgba(255,255,255,0.3); }
+.user-text { color: #fff; }
+.user-name-main { font-weight: 900; font-size: 1.1rem; }
+.user-day { font-size: 0.85rem; opacity: 0.9; }
+.switch-user-btn { 
+    background: rgba(255,255,255,0.2); 
+    border: none; 
+    color: #fff; 
+    padding: 0.5rem 1rem; 
+    border-radius: 20px; 
+    cursor: pointer; 
+    font-size: 0.85rem;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+.switch-user-btn:hover { background: rgba(255,255,255,0.3); }
+
+.welcome-area { text-align: center; padding: 1.5rem; }
+.welcome-title { font-size: 1.8rem; color: #fbbf24; font-weight: 900; margin-bottom: 0.5rem; }
+.welcome-subtitle { color: #a78bfa; font-size: 1rem; }
+
+/* شبكة العبادات */
+.ibadat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; padding: 0 1rem 1rem; }
+.ibadah-card { 
+    background: rgba(255,255,255,0.1); 
+    border-radius: 20px; 
+    padding: 1.2rem; 
+    text-align: center; 
+    border: 2px solid transparent; 
+    transition: all 0.3s; 
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+.ibadah-card:hover { transform: translateY(-5px); border-color: #fbbf24; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+.ibadah-card.completed { background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(5, 150, 105, 0.3)); border-color: #10b981; }
+.ibadah-card.completed::after { 
+    content: '✓'; 
+    position: absolute; 
+    top: 8px; 
+    left: 8px; 
+    background: #10b981; 
+    color: #fff; 
+    width: 24px; 
+    height: 24px; 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 0.9rem; 
+    font-weight: 900;
+}
+.ibadah-icon { font-size: 2.5rem; margin-bottom: 0.5rem; display: block; }
+.ibadah-name { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+.ibadah-points { color: #fbbf24; font-size: 0.85rem; font-weight: 700; }
+
+/* شريط التنقل */
+.bottom-nav { 
+    position: fixed; 
+    bottom: 0; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    width: 100%; 
+    max-width: 480px; 
+    background: rgba(26, 26, 46, 0.98);
+    display: flex; 
+    justify-content: space-around; 
+    padding: 1rem; 
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.3); 
+    border-radius: 30px 30px 0 0; 
+    z-index: 100;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+.nav-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; padding: 0.5rem 1rem; border-radius: 15px; transition: all 0.3s; opacity: 0.5; color: white; position: relative; }
+.nav-btn.active { opacity: 1; background: rgba(124, 58, 237, 0.3); transform: scale(1.1); }
+
+/* الألعاب */
+.games-section { padding: 0 1rem 1rem; }
+.games-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-bottom: 1.5rem; }
+.game-card { 
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.3), rgba(109, 40, 217, 0.3)); 
+    border-radius: 20px; 
+    padding: 1rem; 
+    text-align: center; 
+    border: 2px solid rgba(124, 58, 237, 0.5); 
+    cursor: pointer; 
+    transition: all 0.3s;
+}
+.game-card:hover { transform: scale(1.05); border-color: #fbbf24; box-shadow: 0 10px 30px rgba(124, 58, 237, 0.4); }
+.game-icon { font-size: 2rem; margin-bottom: 0.3rem; display: block; }
+.game-name { font-size: 0.8rem; font-weight: 700; }
+
+/* نافذة اللعبة */
+.game-modal-overlay { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0,0,0,0.95); 
+    z-index: 1500; 
+    display: none; 
+    flex-direction: column;
+}
+.game-modal-overlay.show { display: flex; }
+.game-modal-header { 
+    background: linear-gradient(135deg, #7c3aed, #6d28d9); 
+    padding: 1.5rem; 
+    text-align: center; 
+    position: relative; 
+}
+.close-game-btn { 
+    position: absolute; 
+    left: 1rem; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    background: rgba(255,255,255,0.2); 
+    border: none; 
+    color: #fff; 
+    width: 40px; 
+    height: 40px; 
+    border-radius: 50%; 
+    cursor: pointer; 
+    font-size: 1.2rem; 
+}
+.game-title { color: #fbbf24; font-size: 1.5rem; font-weight: 900; }
+.game-body { flex: 1; padding: 1.5rem; overflow-y: auto; }
+.game-area { background: rgba(255,255,255,0.05); border-radius: 20px; padding: 1.5rem; min-height: 300px; border: 1px solid rgba(255,255,255,0.1); }
+
+/* أنماط الألعاب الداخلية */
+.quiz-container { text-align: center; }
+.quiz-question { font-size: 1.3rem; color: #fbbf24; margin-bottom: 1.5rem; font-weight: 700; line-height: 1.6; }
+.quiz-options { display: flex; flex-direction: column; gap: 0.8rem; }
+.quiz-option-btn { 
+    background: rgba(255,255,255,0.1); 
+    border: 2px solid rgba(255,255,255,0.2); 
+    color: #fff; 
+    padding: 1.2rem; 
+    border-radius: 15px; 
+    cursor: pointer; 
+    transition: all 0.3s; 
+    font-size: 1.1rem;
+}
+.quiz-option-btn:hover { background: rgba(255,255,255,0.2); border-color: #fbbf24; }
+.quiz-option-btn.correct { background: rgba(16, 185, 129, 0.3); border-color: #10b981; animation: pulse 0.5s; }
+.quiz-option-btn.wrong { background: rgba(239, 68, 68, 0.3); border-color: #ef4444; animation: shake 0.5s; }
+
+.memory-container { max-width: 300px; margin: 0 auto; }
+.memory-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.memory-card { aspect-ratio: 1; background: linear-gradient(135deg, #7c3aed, #6d28d9); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 2rem; cursor: pointer; transition: all 0.3s; border: 2px solid transparent; }
+.memory-card:hover { transform: scale(1.05); border-color: #fbbf24; }
+.memory-card.flipped { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.memory-card.matched { background: linear-gradient(135deg, #10b981, #059669); animation: matchPulse 0.5s; }
+
+.word-scramble { text-align: center; }
+.scrambled-word { 
+    font-size: 2rem; 
+    color: #fbbf24; 
+    letter-spacing: 0.5rem; 
+    margin: 1.5rem 0; 
+    font-weight: 900; 
+    background: rgba(255,255,255,0.1); 
+    padding: 1.5rem; 
+    border-radius: 15px; 
+    border: 2px dashed rgba(251, 191, 36, 0.5);
+    direction: ltr;
+}
+.scramble-input { 
+    width: 100%; 
+    padding: 1rem; 
+    border-radius: 15px; 
+    border: 2px solid rgba(255,255,255,0.2); 
+    background: rgba(255,255,255,0.1); 
+    color: #fff; 
+    font-size: 1.3rem; 
+    text-align: center;
+    margin-bottom: 1rem;
+}
+.scramble-input:focus { outline: none; border-color: #fbbf24; }
+
+.drag-game { text-align: center; }
+.drag-items { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 1.5rem; }
+.drag-item { 
+    background: linear-gradient(135deg, #f59e0b, #d97706); 
+    color: #fff; 
+    padding: 0.8rem 1.2rem; 
+    border-radius: 12px; 
+    cursor: pointer; 
+    transition: all 0.3s; 
+    font-size: 0.9rem; 
+    font-weight: 700; 
+    border: 2px solid transparent;
+}
+.drag-item:hover { transform: scale(1.05); border-color: #fff; }
+.drag-item.selected { background: linear-gradient(135deg, #10b981, #059669); border-color: #fff; transform: scale(1.1); }
+
+.true-false { text-align: center; }
+.tf-statement { 
+    font-size: 1.2rem; 
+    color: #fff; 
+    margin: 1.5rem 0; 
+    padding: 1.5rem; 
+    background: rgba(255,255,255,0.1); 
+    border-radius: 15px; 
+    line-height: 1.6; 
+}
+.tf-buttons { display: flex; gap: 1rem; justify-content: center; }
+.tf-btn { 
+    flex: 1; 
+    padding: 1.2rem; 
+    border: none; 
+    border-radius: 15px; 
+    cursor: pointer; 
+    font-size: 1.2rem; 
+    font-weight: 700; 
+    transition: all 0.3s; 
+}
+.tf-btn.true { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+.tf-btn.false { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+.tf-btn:hover { transform: scale(1.05); }
+
+.ramadan-math { text-align: center; }
+.math-problem { 
+    font-size: 2.5rem; 
+    color: #fbbf24; 
+    margin: 1.5rem 0; 
+    font-weight: 900; 
+    background: rgba(255,255,255,0.1); 
+    padding: 1.5rem; 
+    border-radius: 15px; 
+}
+.math-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+.math-btn { 
+    background: rgba(255,255,255,0.1); 
+    border: 2px solid rgba(255,255,255,0.2); 
+    color: #fff; 
+    padding: 1rem; 
+    border-radius: 15px; 
+    cursor: pointer; 
+    font-size: 1.2rem; 
+    transition: all 0.3s; 
+}
+.math-btn:hover { background: rgba(255,255,255,0.2); border-color: #fbbf24; }
+
+.game-score { 
+    text-align: center; 
+    margin-top: 1rem; 
+    padding: 1rem; 
+    background: rgba(251, 191, 36, 0.1); 
+    border-radius: 15px; 
+    border: 1px solid rgba(251, 191, 36, 0.3); 
+}
+.score-text { color: #fbbf24; font-size: 1.2rem; font-weight: 700; }
+
+/* المسبحة */
+.tasbih-screen { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: linear-gradient(180deg, #064e3b, #065f46); 
+    z-index: 1500; 
+    display: none; 
+    flex-direction: column; 
+    padding: 2rem; 
+}
+.tasbih-screen.show { display: flex; }
+.tasbih-header { display: flex; justify-content: space-between; align-items: center; color: white; margin-bottom: 2rem; }
+.tasbih-display { text-align: center; padding: 2rem; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.tasbih-count { font-size: 8rem; color: #fbbf24; font-weight: 900; margin-bottom: 2rem; text-shadow: 0 0 30px rgba(251, 191, 36, 0.5); }
+.tasbih-btn { 
+    width: 150px; 
+    height: 150px; 
+    border-radius: 50%; 
+    border: none; 
+    font-size: 4rem; 
+    cursor: pointer; 
+    background: linear-gradient(135deg, #f59e0b, #d97706); 
+    color: #fff; 
+    box-shadow: 0 15px 40px rgba(245, 158, 11, 0.4); 
+    transition: all 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.tasbih-btn:active { transform: scale(0.95); box-shadow: 0 5px 20px rgba(245, 158, 11, 0.4); }
+.tasbih-target { color: #a78bfa; margin-top: 2rem; font-size: 1rem; }
+
+/* شاشة العيد */
+.eid-screen { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: linear-gradient(135deg, #059669, #047857, #065f46); 
+    z-index: 5000; 
+    display: none; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    padding: 2rem; 
+    text-align: center; 
+    overflow: hidden;
+}
+.eid-screen.show { display: flex; }
+.eid-content { position: relative; z-index: 2; max-width: 400px; width: 100%; }
+.eid-title { font-size: 3.5rem; color: #fbbf24; font-weight: 900; margin-bottom: 1rem; text-shadow: 0 4px 20px rgba(0,0,0,0.3); animation: eidBounce 2s infinite; }
+@keyframes eidBounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.eid-subtitle { font-size: 1.8rem; color: #fff; margin-bottom: 2rem; }
+.eid-card { 
+    background: rgba(255,255,255,0.1); 
+    border-radius: 25px; 
+    padding: 2rem; 
+    margin-bottom: 2rem; 
+    backdrop-filter: blur(10px); 
+    border: 2px solid rgba(251, 191, 36, 0.3); 
+}
+.eid-stat { display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); color: #fff; font-size: 1.1rem; }
+.eid-stat:last-child { border-bottom: none; font-weight: 900; color: #fbbf24; font-size: 1.3rem; border-top: 2px solid rgba(251, 191, 36, 0.3); margin-top: 0.5rem; padding-top: 1rem; }
+.eid-btn { 
+    background: linear-gradient(135deg, #fbbf24, #f59e0b); 
+    color: #064e3b; 
+    border: none; 
+    padding: 1.2rem 3rem; 
+    font-size: 1.2rem; 
+    border-radius: 50px; 
+    cursor: pointer; 
+    font-weight: 900; 
+    width: 100%; 
+    margin-bottom: 1rem; 
+    box-shadow: 0 10px 30px rgba(251, 191, 36, 0.4); 
+    transition: all 0.3s; 
+}
+.eid-btn:hover { transform: scale(1.05); }
+.eid-btn-outline { 
+    background: transparent; 
+    color: #fff; 
+    border: 2px solid rgba(255,255,255,0.3); 
+    box-shadow: none;
+}
+.balloon { 
+    position: absolute; 
+    font-size: 3rem; 
+    animation: balloon-float 6s ease-in-out infinite; 
+    opacity: 0.6; 
+}
+@keyframes balloon-float { 
+    0%, 100% { transform: translateY(100vh) rotate(0deg); } 
+    50% { transform: translateY(-10vh) rotate(10deg); } 
+}
+
+/* التأثيرات */
+.floating-emoji { position: fixed; pointer-events: none; animation: floatUp 3s ease-out forwards; font-size: 2rem; z-index: 3000; }
+@keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-150px) scale(1.5); opacity: 0; } }
+.confetti { 
+    position: fixed; 
+    width: 12px; 
+    height: 12px; 
+    border-radius: 50%; 
+    animation: confettiFall 4s ease-out forwards; 
+    z-index: 3000; 
+}
+@keyframes confettiFall { 
+    0% { transform: translateY(-100vh) rotate(0deg) scale(1); opacity: 1; } 
+    100% { transform: translateY(100vh) rotate(720deg) scale(0.5); opacity: 0; } 
+}
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+@keyframes matchPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+.hidden { display: none !important; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); }
+::-webkit-scrollbar-thumb { background: rgba(251, 191, 36, 0.5); border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="app-container">
+
+<!-- ========================================== -->
+<!-- شاشة تسجيل الدخول / إنشاء حساب -->
+<!-- ========================================== -->
+<div class="login-screen" id="loginScreen">
+<div class="header">
+<div class="lantern">🏮</div>
+<h1>عاداتي الرمضانية</h1>
+<p>تتبع عباداتك في رمضان</p>
+</div>
+
+<!-- تبويبات التبديل -->
+<div class="auth-tabs">
+<div class="auth-tab active" onclick="switchTab('login')" id="loginTab">دخول سريع</div>
+<div class="auth-tab" onclick="switchTab('register')" id="registerTab">حساب جديد</div>
+</div>
+
+<!-- نموذج الدخول السريع -->
+<div class="auth-form" id="loginForm">
+<div class="form-title">👋 اختر اسمك</div>
+
+<div class="saved-users-section" id="savedUsersSection">
+<div class="saved-users-title">المستخدمين المحفوظين:</div>
+<div class="users-list" id="usersList">
+<div class="no-users">لا يوجد مستخدمين. أنشئ حساب جديد!</div>
+</div>
+</div>
+
+<div style="margin-top: 1.5rem; text-align: center; color: #a78bfa; font-size: 0.9rem;">
+💡 اضغط على اسمك للدخول فوراً
+</div>
+</div>
+
+<!-- نموذج إنشاء حساب -->
+<div class="auth-form hidden" id="registerForm">
+<div class="form-title">🌟 حساب جديد</div>
+
+<div class="input-group">
+<label>اسمك (مميز)</label>
+<input type="text" id="regName" placeholder="مثال: أحمد، فاطمة" maxlength="20">
+<span class="input-icon">✏️</span>
+</div>
+
+<div class="input-group">
+<label>كلمة مرور (4 أرقام)</label>
+<input type="password" id="regPassword" placeholder="مثال: 1234" maxlength="4" inputmode="numeric">
+<span class="input-icon">🔐</span>
+<div class="password-hint">4 أرقام فقط - سهلة للتذكر</div>
+</div>
+
+<div class="input-group">
+<label>اختر شخصيتك</label>
+<div class="gender-selection">
+<div class="gender-option" data-gender="boy" onclick="selectRegGender('boy')">
+<span class="emoji">👦</span>
+<span class="label">ولد</span>
+</div>
+<div class="gender-option" data-gender="girl" onclick="selectRegGender('girl')">
+<span class="emoji">👧</span>
+<span class="label">بنت</span>
+</div>
+</div>
+</div>
+
+<div class="input-group">
+<label>اليوم الحالي من رمضان</label>
+<div class="day-selector" id="daySelector"></div>
+</div>
+
+<button class="main-btn" onclick="doRegister()" id="registerBtn" disabled>
+<span>✨</span> إنشاء الحساب
+</button>
+</div>
+</div>
+
+<!-- ========================================== -->
+<!-- شاشة التحقق من كلمة المرور -->
+<!-- ========================================== -->
+<div class="password-modal" id="passwordModal">
+<div class="password-box">
+<div class="password-avatar" id="pwdAvatar">👦</div>
+<div class="password-user-name" id="pwdUserName">اسم المستخدم</div>
+<div class="password-hint-text">🔒 أدخل رمزك السري للدخول</div>
+<input type="password" class="password-input" id="pwdInput" placeholder="••••" maxlength="4" inputmode="numeric">
+<div class="password-error" id="pwdError"></div>
+<button class="main-btn" onclick="verifyPassword()">
+<span>🔓</span> فتح
+</button>
+<button class="main-btn" style="background: rgba(255,255,255,0.1); margin-top: 0.5rem;" onclick="closePasswordModal()">
+<span>❌</span> إلغاء
+</button>
+</div>
+</div>
+
+<!-- ========================================== -->
+<!-- الصفحة الرئيسية -->
+<!-- ========================================== -->
+<div class="home-screen" id="homeScreen">
+<div class="top-bar">
+<div class="user-display">
+<div class="user-avatar-main" id="homeAvatar">👦</div>
+<div class="user-text">
+<div class="user-name-main" id="homeUserName">اسم المستخدم</div>
+<div class="user-day" id="homeUserDay">اليوم 1 من رمضان</div>
+</div>
+</div>
+<button class="switch-user-btn" onclick="showSwitchConfirm()">
+<span>🔄</span> تبديل
+</button>
+</div>
+
+<div class="welcome-area">
+<div class="welcome-title">🌙 رمضان كريم</div>
+<div class="welcome-subtitle" id="welcomeSubtitle">لنكمل عباداتنا اليوم</div>
+</div>
+
+<!-- قسم الألعاب -->
+<div class="games-section">
+<h3 class="section-title">🎮 العب واربح نقاط</h3>
+<div class="games-grid">
+<div class="game-card" onclick="openGame('quiz')"><span class="game-icon">❓</span><span class="game-name">مسابقة</span></div>
+<div class="game-card" onclick="openGame('memory')"><span class="game-icon">🧩</span><span class="game-name">ذاكرة</span></div>
+<div class="game-card" onclick="openGame('scramble')"><span class="game-icon">🔤</span><span class="game-name">كلمات</span></div>
+<div class="game-card" onclick="openGame('drag')"><span class="game-icon">🎯</span><span class="game-name">تصنيف</span></div>
+<div class="game-card" onclick="openGame('truefalse')"><span class="game-icon">✅</span><span class="game-name">صح/خطأ</span></div>
+<div class="game-card" onclick="openGame('math')"><span class="game-icon">🔢</span><span class="game-name">حساب</span></div>
+</div>
+</div>
+
+<!-- شبكة العبادات -->
+<div class="ibadat-grid" id="ibadatGrid"></div>
+</div>
+
+<!-- ========================================== -->
+<!-- نافذة اللعبة -->
+<!-- ========================================== -->
+<div class="game-modal-overlay" id="gameModal">
+<div class="game-modal-header">
+<button class="close-game-btn" onclick="closeGame()">✕</button>
+<div class="game-title" id="gameTitle">لعبة</div>
+</div>
+<div class="game-body">
+<div class="game-area" id="gameArea"></div>
+<div class="game-score" id="gameScore" style="display: none;">
+<div class="score-text" id="scoreText">النقاط: 0</div>
+</div>
+</div>
+</div>
+
+<!-- ========================================== -->
+<!-- المسبحة -->
+<!-- ========================================== -->
+<div class="tasbih-screen" id="tasbihScreen">
+<div class="tasbih-header">
+<h2>📿 المسبحة الإلكترونية</h2>
+<button class="close-game-btn" onclick="closeTasbih()">✕</button>
+</div>
+<div class="tasbih-display">
+<div class="tasbih-count" id="tasbihCount">0</div>
+<button class="tasbih-btn" onclick="incrementTasbih()">☝️</button>
+<div class="tasbih-target">الهدف: 33 تسبيحة</div>
+</div>
+</div>
+
+<!-- ========================================== -->
+<!-- شاشة العيد -->
+<!-- ========================================== -->
+<div class="eid-screen" id="eidScreen">
+<div class="balloon" style="left: 10%; animation-delay: 0s;">🎈</div>
+<div class="balloon" style="left: 30%; animation-delay: 1s;">🎊</div>
+<div class="balloon" style="left: 50%; animation-delay: 2s;">🎉</div>
+<div class="balloon" style="left: 70%; animation-delay: 1.5s;">🎈</div>
+<div class="balloon" style="left: 90%; animation-delay: 0.5s;">🎊</div>
+
+<div class="eid-content">
+<div class="eid-title">🌙 عيد مبارك 🌙</div>
+<div class="eid-subtitle" id="eidUserName">كل عام وأنت بخير</div>
+
+<div class="eid-card">
+<div class="eid-stat"><span>📅 الأيام المكتملة:</span><span id="eidDays">0/30</span></div>
+<div class="eid-stat"><span>✨ إجمالي النقاط:</span><span id="eidPoints">0</span></div>
+<div class="eid-stat"><span>🎮 نقاط الألعاب:</span><span id="eidGamePoints">0</span></div>
+<div class="eid-stat"><span>📿 مرات الذكر:</span><span id="eidDhikr">0</span></div>
+<div class="eid-stat"><span>🏆 المستوى:</span><span id="eidLevel">بطل رمضان</span></div>
+</div>
+
+<button class="eid-btn" onclick="closeEid()">🎉 احتفال!</button>
+<button class="eid-btn eid-btn-outline" onclick="restartRamadan()">🔄 رمضان جديد</button>
+</div>
+</div>
+
+<!-- ========================================== -->
+<!-- شريط التنقل -->
+<!-- ========================================== -->
+<div class="bottom-nav hidden" id="bottomNav">
+<button class="nav-btn active" onclick="showSection('home')">🏠</button>
+<button class="nav-btn" onclick="showTasbih()">📿</button>
+<button class="nav-btn" onclick="showSection('settings')">⚙️</button>
+</div>
+
+</div>
+
+<script>
+// ==========================================
+// إدارة البيانات والمستخدمين
+// ==========================================
+const STORAGE_KEY = 'ramadanApp_v4_secure';
+let currentUser = null;
+let users = {};
+let pendingUser = null;
+let selectedRegGender = null;
+let selectedDay = 1;
+let currentGame = null;
+
+// العبادات المتاحة
+const ibadatList = [
+{ id: 'fajr', name: 'صلاة الفجر', icon: '🌅', points: 10 },
+{ id: 'duhr', name: 'صلاة الظهر', icon: '☀️', points: 10 },
+{ id: 'asr', name: 'صلاة العصر', icon: '🌤️', points: 10 },
+{ id: 'maghrib', name: 'صلاة المغرب', icon: '🌇', points: 10 },
+{ id: 'isha', name: 'صلاة العشاء', icon: '🌙', points: 10 },
+{ id: 'taraweeh', name: 'صلاة التراويح', icon: '🕌', points: 20 },
+{ id: 'quran', name: 'قراءة القرآن', icon: '📖', points: 15 },
+{ id: 'adhkar', name: 'الأذكار', icon: '🤲', points: 10 },
+{ id: 'sadaqa', name: 'صدقة', icon: '💝', points: 15 },
+{ id: 'dua', name: 'الدعاء', icon: '🙏', points: 10 }
+];
+
+// أسئلة الألعاب
+const quizQuestions = [
+{ q: 'كم عدد أيام رمضان؟', options: ['29 أو 30', '30 فقط', '31'], correct: 0 },
+{ q: 'متى يبدأ صيام رمضان؟', options: ['الفجر', 'الشروق', 'الظهر'], correct: 0 },
+{ q: 'كم ركعة في التراويح؟', options: ['8', '20', 'كلاهما'], correct: 2 },
+{ q: 'ما هو السحور؟', options: ['الإفطار', 'الوجبة قبل الفجر', 'العشاء'], correct: 1 },
+{ q: 'ما فضل ليلة القدر؟', options: ['خير من 1000 شهر', 'خير من 100 شهر', 'مثل ليلة العيد'], correct: 0 }
+];
+
+const trueFalseQuestions = [
+{ q: 'يجوز الإفطار بدون عذر', answer: false },
+{ q: 'صلاة التراويح سنة مؤكدة', answer: true },
+{ q: 'الزكاة تجب في رمضان فقط', answer: false },
+{ q: 'الأطفال غير ملزمين بالصيام', answer: true },
+{ q: 'قراءة القرآن في رمضان لها أجر مضاعف', answer: true }
+];
+
+const scrambleWords = [
+{ word: 'رمضان', hint: 'شهر الصيام' },
+{ word: 'صيام', hint: 'ترك الطعام والشراب' },
+{ word: 'تراويح', hint: 'صلاة ليلية' },
+{ word: 'قرآن', hint: 'كتاب الله' },
+{ word: 'عيد', hint: 'يوم الفطر' }
+];
+
+const ramadanMath = [
+{ q: '5 صلوات × 30 يوم = ؟', answer: 150, options: [150, 100, 120, 180] },
+{ q: '2 صفحة × 30 يوم = ؟', answer: 60, options: [30, 60, 90, 120] },
+{ q: '33 تسبيحة × 3 = ؟', answer: 99, options: [99, 100, 90, 33] }
+];
+
+// ==========================================
+// التهيئة
+// ==========================================
+document.addEventListener('DOMContentLoaded', function() {
+    initDaySelector();
+    loadUsers();
+    updateUsersList();
+    checkAutoLogin();
+    setupEventListeners();
+});
+
+function setupEventListeners() {
+    document.getElementById('regPassword').addEventListener('input', function(e) {
+        this.value = this.value.replace(/[^0-9]/g, '');
+    });
+    
+    document.getElementById('pwdInput').addEventListener('input', function(e) {
+        this.value = this.value.replace(/[^0-9]/g, '');
+    });
+    
+    document.getElementById('pwdInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') verifyPassword();
+    });
+}
+
+function initDaySelector() {
+    const selector = document.getElementById('daySelector');
+    selector.innerHTML = '';
+    for (let i = 1; i <= 30; i++) {
+        const btn = document.createElement('button');
+        btn.className = 'day-btn' + (i === 1 ? ' selected' : '');
+        btn.textContent = i;
+        btn.onclick = () => selectDay(i);
+        selector.appendChild(btn);
+    }
+}
+
+function selectDay(day) {
+    selectedDay = day;
+    document.querySelectorAll('.day-btn').forEach((btn, idx) => {
+        btn.classList.toggle('selected', idx + 1 === day);
+    });
+    checkRegisterReady();
+}
+
+// ==========================================
+// إدارة المستخدمين والتخزين
+// ==========================================
+function getUsers() {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    return stored ? JSON.parse(stored) : {};
+}
+
+function saveUsers(usersData) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(usersData));
+}
+
+function loadUsers() {
+    users = getUsers();
+}
+
+// ==========================================
+// التبويبات والتسجيل
+// ==========================================
+function switchTab(tab) {
+    document.getElementById('loginTab').classList.toggle('active', tab === 'login');
+    document.getElementById('registerTab').classList.toggle('active', tab === 'register');
+    document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+    document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
+    
+    if (tab === 'login') {
+        updateUsersList();
+    }
+}
+
+function selectRegGender(gender) {
+    selectedRegGender = gender;
+    document.querySelectorAll('.gender-option').forEach(opt => {
+        opt.classList.toggle('selected', opt.dataset.gender === gender);
+    });
+    checkRegisterReady();
+}
+
+function checkRegisterReady() {
+    const name = document.getElementById('regName').value.trim();
+    const password = document.getElementById('regPassword').value;
+    const btn = document.getElementById('registerBtn');
+    
+    const isReady = name && password.length === 4 && selectedRegGender;
+    btn.disabled = !isReady;
+}
+
+document.getElementById('regName').addEventListener('input', checkRegisterReady);
+document.getElementById('regPassword').addEventListener('input', checkRegisterReady);
+
+function doRegister() {
+    const name = document.getElementById('regName').value.trim();
+    const password = document.getElementById('regPassword').value;
+    
+    if (!name || !password || !selectedRegGender) return;
+    
+    const existingNames = Object.values(users).map(u => u.name);
+    if (existingNames.includes(name)) {
+        alert('❌ هذا الاسم مستخدم بالفعل! اختر اسماً آخر');
+        return;
+    }
+    
+    const userId = 'user_' + Date.now();
+    const newUser = {
+        id: userId,
+        name: name,
+        password: password,
+        gender: selectedRegGender,
+        avatar: selectedRegGender === 'boy' ? '👦' : '👧',
+        currentDay: selectedDay,
+        totalPoints: 0,
+        gamePoints: 0,
+        dhikrCount: 0,
+        completedDays: {},
+        createdAt: new Date().toISOString()
+    };
+    
+    for (let i = 1; i <= 30; i++) {
+        newUser.completedDays[i] = {
+            completed: false,
+            ibadat: {},
+            points: 0
+        };
+    }
+    
+    users[userId] = newUser;
+    saveUsers(users);
+    
+    currentUser = newUser;
+    enterApp();
+    showNotification('🎉 مرحباً ' + name + '! تم إنشاء حسابك');
+}
+
+// ==========================================
+// قائمة المستخدمين المحفوظين
+// ==========================================
+function updateUsersList() {
+    const container = document.getElementById('usersList');
+    const userArray = Object.values(users);
+    
+    if (userArray.length === 0) {
+        container.innerHTML = '<div class="no-users">لا يوجد مستخدمين. أنشئ حساب جديد!</div>';
+        return;
+    }
+    
+    container.innerHTML = '';
+    userArray.forEach(user => {
+        const chip = document.createElement('div');
+        chip.className = 'user-chip';
+        
+        const completedDays = Object.values(user.completedDays).filter(d => d.completed).length;
+        
+        chip.innerHTML = `
+            <span class="avatar">${user.avatar}</span>
+            <span class="name">${user.name}</span>
+            <span class="day">${completedDays} يوم</span>
+            ${user.password ? '<span class="lock-icon">🔒</span>' : ''}
+            <button class="delete-btn" onclick="event.stopPropagation(); deleteUser('${user.id}')" title="حذف">×</button>
+        `;
+        
+        chip.onclick = () => selectSavedUser(user);
+        container.appendChild(chip);
+    });
+}
+
+function selectSavedUser(user) {
+    if (user.password) {
+        pendingUser = user;
+        document.getElementById('pwdAvatar').textContent = user.avatar;
+        document.getElementById('pwdUserName').textContent = user.name;
+        document.getElementById('pwdInput').value = '';
+        document.getElementById('pwdError').textContent = '';
+        document.getElementById('passwordModal').classList.add('show');
+        setTimeout(() => document.getElementById('pwdInput').focus(), 100);
+    } else {
+        currentUser = user;
+        enterApp();
+    }
+}
+
+function verifyPassword() {
+    const input = document.getElementById('pwdInput').value;
+    
+    if (!pendingUser) return;
+    
+    if (input === pendingUser.password) {
+        currentUser = pendingUser;
+        closePasswordModal();
+        enterApp();
+    } else {
+        document.getElementById('pwdError').textContent = '❌ الرمز غير صحيح';
+        document.getElementById('pwdInput').value = '';
+        document.getElementById('pwdInput').focus();
+    }
+}
+
+function closePasswordModal() {
+    document.getElementById('passwordModal').classList.remove('show');
+    pendingUser = null;
+}
+
+function deleteUser(userId) {
+    if (!confirm('هل تريد حذف هذا المستخدم؟')) return;
+    
+    delete users[userId];
+    saveUsers(users);
+    updateUsersList();
+    
+    if (currentUser && currentUser.id === userId) {
+        currentUser = null;
+    }
+}
+
+// ==========================================
+// الدخول للتطبيق
+// ==========================================
+function enterApp() {
+    if (!currentUser) return;
+    
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('homeScreen').classList.add('show');
+    document.getElementById('bottomNav').classList.remove('hidden');
+    
+    updateUI();
+    localStorage.setItem('ramadan_last_user', currentUser.id);
+}
+
+function updateUI() {
+    if (!currentUser) return;
+    
+    document.getElementById('homeAvatar').textContent = currentUser.avatar;
+    document.getElementById('homeUserName').textContent = currentUser.name;
+    document.getElementById('homeUserDay').textContent = 'اليوم ' + currentUser.currentDay + ' من رمضان';
+    document.getElementById('welcomeSubtitle').textContent = 'لنكمل عبادات اليوم ' + currentUser.currentDay;
+    
+    renderIbadat();
+}
+
+function renderIbadat() {
+    const grid = document.getElementById('ibadatGrid');
+    grid.innerHTML = '';
+    
+    const todayData = currentUser.completedDays[currentUser.currentDay] || { ibadat: {} };
+    
+    ibadatList.forEach(ibadah => {
+        const isCompleted = todayData.ibadat[ibadah.id];
+        
+        const card = document.createElement('div');
+        card.className = 'ibadah-card' + (isCompleted ? ' completed' : '');
+        card.innerHTML = `
+            <span class="ibadah-icon">${ibadah.icon}</span>
+            <div class="ibadah-name">${ibadah.name}</div>
+            <div class="ibadah-points">+${ibadah.points} نقطة</div>
+        `;
+        
+        card.onclick = () => toggleIbadah(ibadah);
+        grid.appendChild(card);
+    });
+}
+
+function toggleIbadah(ibadah) {
+    const todayData = currentUser.completedDays[currentUser.currentDay];
+    
+    if (todayData.ibadat[ibadah.id]) {
+        delete todayData.ibadat[ibadah.id];
+        todayData.points -= ibadah.points;
+    } else {
+        todayData.ibadat[ibadah.id] = true;
+        todayData.points += ibadah.points;
+        createFloatingEmojis(ibadah.icon, 3);
+    }
+    
+    const completedCount = Object.keys(todayData.ibadat).length;
+    todayData.completed = completedCount >= 5;
+    
+    currentUser.totalPoints = Object.values(currentUser.completedDays).reduce((sum, day) => sum + (day.points || 0), 0);
+    
+    users[currentUser.id] = currentUser;
+    saveUsers(users);
+    
+    renderIbadat();
+    
+    if (completedCount === ibadatList.length) {
+        celebrate();
+        setTimeout(() => {
+            if (currentUser.currentDay < 30) {
+                nextDay();
+            } else {
+                showEidScreen();
+            }
+        }, 2000);
+    }
+}
+
+function nextDay() {
+    if (currentUser.currentDay < 30) {
+        currentUser.currentDay++;
+        users[currentUser.id] = currentUser;
+        saveUsers(users);
+        
+        updateUI();
+        showNotification('🌙 انتقلت لليوم ' + currentUser.currentDay);
+    }
+}
+
+// ==========================================
+// تبديل المستخدم
+// ==========================================
+function showSwitchConfirm() {
+    if (confirm('هل تريد تبديل المستخدم؟ سيتم حفظ تقدمك الحالي.')) {
+        if (currentUser) {
+            users[currentUser.id] = currentUser;
+            saveUsers(users);
+        }
+        
+        currentUser = null;
+        document.getElementById('homeScreen').classList.remove('show');
+        document.getElementById('bottomNav').classList.add('hidden');
+        document.getElementById('loginScreen').style.display = 'flex';
+        
+        switchTab('login');
+        updateUsersList();
+    }
+}
+
+function checkAutoLogin() {
+    const lastUserId = localStorage.getItem('ramadan_last_user');
+    if (lastUserId && users[lastUserId]) {
+        // لا ندخل تلقائياً، نعرض القائمة فقط
+    }
+}
+
+// ==========================================
+// الألعاب
+// ==========================================
+function openGame(gameType) {
+    currentGame = gameType;
+    document.getElementById('gameModal').classList.add('show');
+    document.getElementById('gameScore').style.display = 'none';
+    
+    const area = document.getElementById('gameArea');
+    area.innerHTML = '';
+    
+    switch(gameType) {
+        case 'quiz':
+            document.getElementById('gameTitle').textContent = '❓ مسابقة رمضان';
+            startQuiz(area);
+            break;
+        case 'memory':
+            document.getElementById('gameTitle').textContent = '🧩 ذاكرة العبادات';
+            startMemory(area);
+            break;
+        case 'scramble':
+            document.getElementById('gameTitle').textContent = '🔤 ترتيب الكلمات';
+            startScramble(area);
+            break;
+        case 'drag':
+            document.getElementById('gameTitle').textContent = '🎯 صنّف العبادات';
+            startDrag(area);
+            break;
+        case 'truefalse':
+            document.getElementById('gameTitle').textContent = '✅ صح أم خطأ';
+            startTrueFalse(area);
+            break;
+        case 'math':
+            document.getElementById('gameTitle').textContent = '🔢 حساب رمضان';
+            startMath(area);
+            break;
+    }
+}
+
+function startQuiz(area) {
+    let currentQ = 0;
+    let score = 0;
+    const questions = [...quizQuestions].sort(() => Math.random() - 0.5).slice(0, 5);
+    
+    function showQ() {
+        if (currentQ >= questions.length) {
+            endGame('🎉 أحسنت! ' + score + '/5', score * 10);
+            return;
+        }
+        
+        const q = questions[currentQ];
+        area.innerHTML = `
+            <div class="quiz-container">
+                <div class="quiz-question">${q.q}</div>
+                <div class="quiz-options"></div>
+                <div style="margin-top:1rem;color:#a78bfa">سؤال ${currentQ + 1} من ${questions.length}</div>
+            </div>
+        `;
+        
+        const optsDiv = area.querySelector('.quiz-options');
+        q.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-option-btn';
+            btn.textContent = opt;
+            btn.onclick = () => {
+                optsDiv.querySelectorAll('button').forEach(b => b.disabled = true);
+                
+                if (idx === q.correct) {
+                    btn.classList.add('correct');
+                    score++;
+                    createFloatingEmojis('✅', 2);
+                } else {
+                    btn.classList.add('wrong');
+                    optsDiv.children[q.correct].classList.add('correct');
+                }
+                
+                setTimeout(() => {
+                    currentQ++;
+                    showQ();
+                }, 1500);
+            };
+            optsDiv.appendChild(btn);
+        });
+    }
+    
+    showQ();
+}
+
+function startMemory(area) {
+    area.innerHTML = '<div class="memory-container"><div class="memory-grid"></div></div>';
+    const grid = area.querySelector('.memory-grid');
+    
+    const emojis = ['🕌', '📖', '🤲', '🌙', '☪️', '📿'];
+    const cards = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+    let flipped = [], matched = [], moves = 0;
+    
+    cards.forEach((emoji, i) => {
+        const card = document.createElement('div');
+        card.className = 'memory-card';
+        card.textContent = '❓';
+        
+        card.onclick = () => {
+            if (flipped.length < 2 && !matched.includes(i) && !card.classList.contains('flipped')) {
+                card.textContent = emoji;
+                card.classList.add('flipped');
+                flipped.push({ i, emoji, el: card });
+                
+                if (flipped.length === 2) {
+                    moves++;
+                    if (flipped[0].emoji === flipped[1].emoji) {
+                        matched.push(flipped[0].i, flipped[1].i);
+                        flipped[0].el.classList.add('matched');
+                        flipped[1].el.classList.add('matched');
+                        flipped = [];
+                        
+                        if (matched.length === cards.length) {
+                            const points = Math.max(10, 50 - moves * 2);
+                            endGame('🎉 أكملت! نقاط: ' + points, points);
+                        }
+                    } else {
+                        setTimeout(() => {
+                            flipped.forEach(f => {
+                                f.el.textContent = '❓';
+                                f.el.classList.remove('flipped');
+                            });
+                            flipped = [];
+                        }, 1000);
+                    }
+                }
+            }
+        };
+        
+        grid.appendChild(card);
+    });
+}
+
+function startScramble(area) {
+    const word = scrambleWords[Math.floor(Math.random() * scrambleWords.length)];
+    const scrambled = word.word.split('').sort(() => Math.random() - 0.5).join(' ');
+    
+    area.innerHTML = `
+        <div class="word-scramble">
+            <p style="color:#a78bfa;margin-bottom:1rem">💡 ${word.hint}</p>
+            <div class="scrambled-word">${scrambled}</div>
+            <input type="text" class="scramble-input" id="scramInput" placeholder="اكتب الكلمة">
+            <button class="main-btn" onclick="checkScramble('${word.word}')">تحقق</button>
+        </div>
+    `;
+    
+    setTimeout(() => document.getElementById('scramInput').focus(), 100);
+}
+
+function checkScramble(correct) {
+    const input = document.getElementById('scramInput').value.trim();
+    if (input === correct) {
+        endGame('🎉 صحيح! +20 نقطة', 20);
+    } else {
+        showNotification('❌ حاول مرة أخرى!');
+    }
+}
+
+function startDrag(area) {
+    area.innerHTML = `
+        <div class="drag-game">
+            <p style="color:#a78bfa;margin-bottom:1rem">اختر 3 عبادات صحيحة</p>
+            <div class="drag-items" id="dragItems"></div>
+            <button class="main-btn" onclick="checkDrag()">تم</button>
+        </div>
+    `;
+    
+    const items = ['الصلاة', 'القرآن', 'الصدقة', 'اللعب', 'الصيام', 'الأذكار', 'النوم', 'التراويح'];
+    const correct = ['الصلاة', 'القرآن', 'الصدقة', 'الصيام', 'الأذكار', 'التراويح'];
+    const selected = new Set();
+    
+    const container = document.getElementById('dragItems');
+    items.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'drag-item';
+        div.textContent = item;
+        div.onclick = () => {
+            div.classList.toggle('selected');
+            if (selected.has(item)) selected.delete(item);
+            else selected.add(item);
+        };
+        container.appendChild(div);
+    });
+    
+    window.checkDrag = () => {
+        const correctCount = Array.from(selected).filter(i => correct.includes(i)).length;
+        if (correctCount >= 3) {
+            endGame('🎉 أحسنت! اخترت ' + correctCount + ' صحيحة', correctCount * 5);
+        } else {
+            showNotification('❌ اختر 3 عبادات صحيحة على الأقل!');
+        }
+    };
+}
+
+function startTrueFalse(area) {
+    let current = 0, score = 0;
+    const questions = [...trueFalseQuestions].sort(() => Math.random() - 0.5).slice(0, 5);
+    
+    function showQ() {
+        if (current >= questions.length) {
+            endGame('🎉 النتيجة: ' + score + '/5', score * 10);
+            return;
+        }
+        
+        const q = questions[current];
+        area.innerHTML = `
+            <div class="true-false">
+                <div class="tf-statement">${q.q}</div>
+                <div class="tf-buttons">
+                    <button class="tf-btn true" onclick="checkTF(true)">✅ صح</button>
+                    <button class="tf-btn false" onclick="checkTF(false)">❌ خطأ</button>
+                </div>
+            </div>
+        `;
+        
+        window.checkTF = (ans) => {
+            const buttons = area.querySelectorAll('.tf-btn');
+            buttons.forEach(b => b.disabled = true);
+            
+            if (ans === q.answer) {
+                score++;
+                createFloatingEmojis('✅', 2);
+            } else {
+                buttons[ans ? 0 : 1].style.opacity = '0.5';
+            }
+            
+            setTimeout(() => {
+                current++;
+                showQ();
+            }, 1000);
+        };
+    }
+    
+    showQ();
+}
+
+function startMath(area) {
+    const prob = ramadanMath[Math.floor(Math.random() * ramadanMath.length)];
+    
+    area.innerHTML = `
+        <div class="ramadan-math">
+            <div class="math-problem">${prob.q}</div>
+            <div class="math-options"></div>
+        </div>
+    `;
+    
+    const optsDiv = area.querySelector('.math-options');
+    prob.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'math-btn';
+        btn.textContent = opt;
+        btn.onclick = () => {
+            if (opt === prob.answer) {
+                btn.style.background = 'rgba(16, 185, 129, 0.3)';
+                btn.style.borderColor = '#10b981';
+                endGame('🎉 صحيح! +15 نقطة', 15);
+            } else {
+                btn.style.background = 'rgba(239, 68, 68, 0.3)';
+                btn.style.borderColor = '#ef4444';
+                setTimeout(() => showNotification('❌ حاول مرة أخرى!'), 500);
+            }
+        };
+        optsDiv.appendChild(btn);
+    });
+}
+
+function endGame(msg, points) {
+    if (currentUser) {
+        currentUser.gamePoints = (currentUser.gamePoints || 0) + points;
+        users[currentUser.id] = currentUser;
+        saveUsers(users);
+    }
+    
+    document.getElementById('gameScore').style.display = 'block';
+    document.getElementById('scoreText').textContent = msg;
+    
+    setTimeout(() => {
+        closeGame();
+        showNotification('🏆 ' + msg);
+    }, 2000);
+}
+
+function closeGame() {
+    document.getElementById('gameModal').classList.remove('show');
+    currentGame = null;
+}
+
+// ==========================================
+// المسبحة
+// ==========================================
+function showTasbih() {
+    document.getElementById('tasbihScreen').classList.add('show');
+    updateTasbih();
+}
+
+function closeTasbih() {
+    document.getElementById('tasbihScreen').classList.remove('show');
+}
+
+function updateTasbih() {
+    const count = currentUser ? (currentUser.dhikrCount || 0) : 0;
+    document.getElementById('tasbihCount').textContent = count;
+}
+
+function incrementTasbih() {
+    if (!currentUser) return;
+    
+    currentUser.dhikrCount = (currentUser.dhikrCount || 0) + 1;
+    
+    const today = currentUser.completedDays[currentUser.currentDay];
+    today.tasbihCount = (today.tasbihCount || 0) + 1;
+    
+    users[currentUser.id] = currentUser;
+    saveUsers(users);
+    
+    updateTasbih();
+    
+    if (currentUser.dhikrCount % 33 === 0) {
+        createFloatingEmojis('🤲', 3);
+        if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+    }
+}
+
+// ==========================================
+// شاشة العيد
+// ==========================================
+function showEidScreen() {
+    const completedDays = Object.values(currentUser.completedDays).filter(d => d.completed).length;
+    
+    document.getElementById('eidUserName').textContent = 'كل عام وأنت بخير يا ' + currentUser.name + '!';
+    document.getElementById('eidDays').textContent = completedDays + '/30';
+    document.getElementById('eidPoints').textContent = currentUser.totalPoints || 0;
+    document.getElementById('eidGamePoints').textContent = currentUser.gamePoints || 0;
+    document.getElementById('eidDhikr').textContent = currentUser.dhikrCount || 0;
+    
+    let level = 'مشارك ⭐';
+    if (completedDays >= 30) level = 'بطل رمضان الذهبي 🏆';
+    else if (completedDays >= 20) level = 'بطل رمضان الفضي 🥈';
+    else if (completedDays >= 10) level = 'بطل رمضان البرونزي 🥉';
+    else if (completedDays >= 5) level = 'مجتهد 💪';
+    
+    document.getElementById('eidLevel').textContent = level;
+    document.getElementById('eidScreen').classList.add('show');
+    
+    createConfetti();
+}
+
+function closeEid() {
+    document.getElementById('eidScreen').classList.remove('show');
+}
+
+function restartRamadan() {
+    if (!confirm('هل تريد بدء رمضان جديد؟ سيتم الاحتفاظ بحسابك فقط.')) return;
+    
+    currentUser.currentDay = 1;
+    currentUser.totalPoints = 0;
+    currentUser.gamePoints = 0;
+    currentUser.dhikrCount = 0;
+    
+    for (let i = 1; i <= 30; i++) {
+        currentUser.completedDays[i] = {
+            completed: false,
+            ibadat: {},
+            points: 0,
+            tasbihCount: 0
+        };
+    }
+    
+    users[currentUser.id] = currentUser;
+    saveUsers(users);
+    
+    document.getElementById('eidScreen').classList.remove('show');
+    updateUI();
+}
+
+function showSection(section) {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+}
+
+// ==========================================
+// التأثيرات البصرية
+// ==========================================
+function createFloatingEmojis(emoji, count) {
+    for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+            const el = document.createElement('div');
+            el.className = 'floating-emoji';
+            el.textContent = emoji;
+            el.style.left = (Math.random() * 80 + 10) + '%';
+            el.style.top = '50%';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 3000);
+        }, i * 200);
+    }
+}
+
+function createConfetti() {
+    const colors = ['#fbbf24', '#f59e0b', '#10b981', '#7c3aed', '#ec4899'];
+    for (let i = 0; i < 50; i++) {
+        const conf = document.createElement('div');
+        conf.className = 'confetti';
+        conf.style.left = Math.random() * 100 + '%';
+        conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+        conf.style.animationDelay = Math.random() * 2 + 's';
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 4000);
+    }
+}
+
+function celebrate() {
+    createConfetti();
+    const emojis = ['🎉', '⭐', '🏆', '🎊', '👏', '✨', '🌙'];
+    for (let i = 0; i < 15; i++) {
+        setTimeout(() => {
+            createFloatingEmojis(emojis[Math.floor(Math.random() * emojis.length)], 1);
+        }, i * 150);
+    }
+}
+
+function showNotification(msg) {
+    const div = document.createElement('div');
+    div.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;padding:1rem 2rem;border-radius:50px;font-weight:700;z-index:5000;box-shadow:0 10px 30px rgba(0,0,0,0.3)';
+    div.textContent = msg;
+    document.body.appendChild(div);
+    setTimeout(() => div.remove(), 3000);
+}
+
+// إغلاق النوافذ بالنقر خارجها
+document.getElementById('passwordModal').addEventListener('click', function(e) {
+    if (e.target === this) closePasswordModal();
+});
+
+document.getElementById('gameModal').addEventListener('click', function(e) {
+    if (e.target === this) closeGame();
+});
+</script>
+</body>
+</html>
